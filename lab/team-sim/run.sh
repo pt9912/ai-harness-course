@@ -647,16 +647,26 @@ archiviere() { # $1 clone  $2 welle   (die Auswahl trifft die Operation, nicht d
   ( cd "$w" && zip -qrX "docs/plan/planning/done/$welle/archive.zip" "$@" ) || return 1
   local f
   for f in "$@"; do
-    local base; base="$(basename "$f")"
+    local base keep=0; base="$(basename "$f")"
     case "$base" in
       slice-*) local wf="$welle"; grep -q '^\*\*Welle:\*\* ohne Welle' "$w/$f" && wf="ohne Welle"
                stub "$d/$base" "${base%.md}" "$wf" "$welle" "$f" ;;
       wave-*) # eigene Form: Zeiger auf die Ergebnisnotiz + Zahl der Vorgaenge
                printf '# %s\n\n> **ARCHIVIERT** — Volltext:\n> `unzip -p done/%s/archive.zip %s`\n\n**Geschlossen:** 2026-08-31 · **Ergebnisnotiz:** %s-results.md\n**Archivierte Vorgaenge:** %s\n' \
                  "${base%.md}" "$welle" "$f" "$welle" "$ARCHIVZAHL" > "$d/$base" ;;
-      *)       ;;   # Reviews bekommen KEINEN Stub — sie haben keine eigene Identitaet
+      *)       # Ein Report bekommt einen Stub NUR, wenn nach dem Lauf noch ein Verweis
+               # auf seine Datei bleibt — aus einer Datei, die selbst nicht archiviert
+               # wird. Sonst genuegt die Ablage im Archiv.
+               local rest
+               rest=$( cd "$w" && grep -rlF --include='*.md' -e "$base" . 2>/dev/null | sed 's|^\./||' \
+                         | grep -vxF -f <(printf '%s\n' "$@") | grep -v "^docs/plan/planning/done/$welle/" || true )
+               if [ -n "$rest" ]; then
+                 printf '%s\n\n> **ARCHIVIERT** — Volltext:\n> `unzip -p done/%s/archive.zip %s`\n\n**Slice:** %s\n**Archiviert mit:** %s · **Geschlossen:** 2026-08-31\n' \
+                   "$(head -1 "$w/$f")" "$welle" "$f" "$(echo "$base" | grep -o 'slice-[0-9]*')" "$welle" > "$w/$f.stub" \
+                   && mv "$w/$f.stub" "$w/$f" && keep=1
+               fi ;;
     esac
-    rm -f "$w/$f"
+    [ "$keep" = 1 ] || rm -f "$w/$f"
   done
   # Verweis-Nachzug — und er braucht ZWEI Formen, nicht eine:
   #  (a) mit done/-Praefix, wie das Register sie schreibt,
@@ -701,8 +711,9 @@ s19_archivierung() {
 
   imzip=$(unzip -Z1 "$P/done/wave-2-ausbau/archive.zip" | grep -c '\.md$')
   stubs=$(ls "$P/done/wave-2-ausbau"/*.md 2>/dev/null | wc -l)
-  [ "$imzip" = 6 ] && [ "$stubs" = 4 ] && ok=0 || ok=1
-  verdikt "s19a Archivierungs-Lauf: 6 Volltexte im Zip, 4 Stubs (Reviews ohne)" "Zip 6, Stubs 4" "Zip $imzip, Stubs $stubs" $ok
+  repstub=$(ls docs/reviews/*.md 2>/dev/null | wc -l)   # ohne bleibenden Verweis: kein Report-Stub (mit Verweis: s35)
+  [ "$imzip" = 6 ] && [ "$stubs" = 4 ] && [ "$repstub" = 0 ] && ok=0 || ok=1
+  verdikt "s19a Archivierungs-Lauf: 6 Volltexte im Zip, 4 Stubs (Reviews ohne bleibenden Verweis: kein Stub)" "Zip 6, Stubs 4, Report-Stubs 0" "Zip $imzip, Stubs $stubs, Report-Stubs $repstub" $ok
 
   # Die Zahl allein traegt die Aussage NICHT: Loeschen senkt sie genauso wie
   # Kuerzen. Gemessen an einer Mutation (Stubs faellt aus) blieb dieses Verdikt
@@ -2213,6 +2224,54 @@ s34_worktree_ort() {
   verdikt "s34h Arbeitsbaum im Repo, scan.ignore nennt ihn: STILL (Basis-Dateizahl, kein Befund)" "$basis Dateien, 0 Befunde" "$n Dateien / $(echo "$out"|tail -1)" $ok
 }
 
+# s35 — Report-Stub (Kurs-Welle 172). Ein Review-Report bekommt beim Archivieren
+# einen Stub am bisherigen Pfad, wenn nach dem Lauf noch ein Verweis auf die Datei
+# bleibt; sonst genuegt das Archiv. Drei Reports: r3 hat einen Verweis aus einer
+# Datei, die bleibt; r4 einen aus einem Report, den die Welle nicht einsammelt
+# (der haeufigste Fall im Konsumenten); r5 keinen. Erwartete Stille ist eine
+# Aussage: r5 bekommt KEINEN Stub, und `links` ist danach still.
+s35_report_stub() {
+  topo; cd "$WORK/sim/alice" || return 1
+  P=docs/plan/planning
+  mkdir -p docs/reviews
+  volltext "$P/done/slice-003-cache.md"   "slice-003 — Cache"   "wave-2-ausbau"
+  volltext "$P/done/slice-004-fixture.md" "slice-004 — Fixture" "wave-2-ausbau"
+  volltext "$P/done/slice-005-wartung.md" "slice-005 — Wartung" "wave-2-ausbau"
+  volltext "$P/done/slice-051-laufend.md" "slice-051 — Laufend" "wave-3-offen"
+  volltext "$P/done/wave-2-ausbau.md"     "wave-2-ausbau — Ausbau" "wave-2-ausbau"
+  R3=docs/reviews/2026-08-30-slice-003-review.md
+  R4=docs/reviews/2026-08-30-slice-004-review.md
+  R5=docs/reviews/2026-08-30-slice-005-review.md
+  R51=docs/reviews/2026-08-31-slice-051-review.md
+  printf '# Review slice-003\n\n## Befund\n\nHIGH-1: die Zusage traegt den Sensor nicht.\n' > "$R3"
+  printf '# Review slice-004\n\n## Befund\n\nMEDIUM-2: das Gate blieb still.\n' > "$R4"
+  printf '# Review slice-005\n\n## Befund\n\nLOW-3: ein Satz fehlt.\n' > "$R5"
+  printf '# Review slice-051\n\nVorbefund: siehe [Review slice-004](2026-08-30-slice-004-review.md).\n' > "$R51"
+  printf '# Notiz\n\nBeleg: [Review slice-003](reviews/2026-08-30-slice-003-review.md).\n' > docs/notiz.md
+  schritt git add -A && schritt git commit -qm "wave-2 geschlossen, Reports liegen" || return 1
+  out=$(dcheck "$WORK/sim/alice"); still "$out" || { echo "  KAPUTT ($CUR): Ausgangsstand nicht still: $(echo "$out"|tail -1)"; return 1; }
+
+  archiviere "$WORK/sim/alice" wave-2-ausbau || { echo "  KAPUTT ($CUR): archiviere fehlgeschlagen"; return 1; }
+  schritt git add -A && schritt git commit -qm "wave-2 archiviert" || return 1
+
+  [ -f "$R3" ] && [ -f "$R4" ] && [ ! -e "$R5" ] && ok=0 || ok=1
+  verdikt "s35a Report mit bleibendem Verweis: Stub am alten Pfad; ohne Verweis: kein Stub" "r3 und r4 liegen, r5 fehlt" "r3=$([ -f "$R3" ] && echo ja || echo nein) r4=$([ -f "$R4" ] && echo ja || echo nein) r5=$([ -e "$R5" ] && echo ja || echo nein)" $ok
+
+  zeiger=$(grep -c 'ARCHIVIERT\*\* — Volltext:' "$R3"); h2=$(grep -c '^## ' "$R3")
+  imzip=$(unzip -p "$P/done/wave-2-ausbau/archive.zip" "$R3" 2>/dev/null | grep -c 'HIGH-1')
+  [ "$zeiger" = 1 ] && [ "$h2" = 0 ] && [ "$imzip" = 1 ] && ok=0 || ok=1
+  verdikt "s35b Report-Stub traegt Archiv-Zeiger, keine Abschnitte; der Volltext liegt im Archiv" "Zeiger 1, H2 0, Volltext im Zip 1" "Zeiger=$zeiger, H2=$h2, Zip=$imzip" $ok
+
+  out=$(dcheck "$WORK/sim/alice")
+  still "$out" && ok=0 || ok=1
+  verdikt "s35c beide Verweise loesen nach dem Archivieren unveraendert auf" "0 Befunde" "$(echo "$out"|tail -1)" $ok
+
+  rm -f "$R3"; schritt git add -A && schritt git commit -qm "Stub von r3 entfernt" || return 1
+  out=$(dcheck "$WORK/sim/alice")
+  befund_in "$out" "docs/notiz.md" "reviews/2026-08-30-slice-003-review.md" "target-missing" && ok=0 || ok=1
+  verdikt "s35d Gegenprobe: ohne den Stub meldet links target-missing auf dem Verweis" "target-missing in docs/notiz.md" "$(echo "$out"|tail -1)" $ok
+}
+
 # ---------------------------------------------------------------------------
 echo "Team-Sim — Image: $IMG"; echo "Arbeitsverzeichnis: $WORK"; [ -n "$SELECT" ] && echo "Auswahl: $SELECT"; echo
 lauf s01 s01_doppel_anspruch
@@ -2252,6 +2311,7 @@ lauf s32 s32_wellen_praefix_globs
 lauf s33 s33_pinsync_stellen_abgleich
 lauf s34 s34_worktree_lauf
 lauf s34 s34_worktree_ort
+lauf s35 s35_report_stub
 echo; echo "Ergebnis: $PASS PASS, $FAIL FAIL, $KAPUTT KAPUTT — Ergebnisdatei: $TSV"
 if [ "${SIM_CLEAN:-0}" = 1 ]; then cat "$TSV"; rm -rf "$WORK"; fi
 [ $FAIL -eq 0 ] && [ $KAPUTT -eq 0 ]

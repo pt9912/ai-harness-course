@@ -181,15 +181,20 @@ und **eingehende Verweise bleiben gültig**, ohne dass jemand sie anfasst. Beim
 Register könnte außerdem eine Zeile fehlen und ein Vorgang unbemerkt
 verschwinden; beim Stub sind Kürzen und Zeugnis derselbe Vorgang.
 
-**Kein Stub für Review-Reports.** Ein Review hat keine Identität jenseits
-seines Slice; er wird in dessen Archiv gefunden. Der Kurs führt ihn als
-Lauf-Beleg, der über Läufe hinweg nicht gelesen wird — seine Klassen wandern
-über den Lerneintrag in den Zähler
+**Ein Stub für Review-Reports nur bei bleibendem Verweis.** Ein Review hat keine
+Identität jenseits seines Slice; er wird in dessen Archiv gefunden. Der Kurs führt
+ihn als Lauf-Beleg, der über Läufe hinweg nicht gelesen wird — seine Klassen
+wandern über den Lerneintrag in den Zähler
 ([Modul 5](../kurs/de/02-planung/modul-05-planning-harness.md#offene-risiken-werden-bei-closure-aufgelöst)).
-Wo Rang-Dokumente heute einzelne Reports verlinken, ist das kein Argument für
-einen Stub, sondern der Befund: Ein Stub würde eine Verweisform legitimieren,
-die der Korpus ablehnt. Diese Verweise werden vor dem Archivieren eingelöst —
-die Aussage wird am zitierenden Ort zitiert, die Report-Kennung bleibt im Text.
+Der Entwurf lehnte den Stub ab: Wo Rang-Dokumente einzelne Reports verlinken, sei
+das der Befund, und diese Verweise würden vor dem Archivieren eingelöst. Ein
+Konsument hat das gemessen (Archivvorschau, 58 Fundstellen): 35 kamen aus
+Reports, die die Welle nicht einsammelt, 11 aus offenen Slices, zehn aus
+eingefrorenen oder rang-höheren Artefakten — dort wäre *Einlösen* ein Schreiben in
+ein eingefrorenes Artefakt. Die Entscheidung gilt deshalb eng: Ein Stub am alten
+Pfad, **nur** wenn nach dem Lauf noch ein Verweis auf die Datei bleibt; sonst
+genügt das Archiv ([Modul 6](../kurs/de/02-planung/modul-06-roadmap.md#die-wellen-closure-prozedur),
+Schritt 4). Zitieren über die Kennung bleibt der Weg für neue Verweise.
 
 ## Der Sensor
 
@@ -234,9 +239,9 @@ verlangt einen Vergleich **über Dateien hinweg**; `structure` prüft je Datei
 und Abschnitt. Sie bleibt damit eine Zusage des Archivierungs-Werkzeugs, kein
 Gate.
 
-**Und eine dritte Lücke:** Dass Review-Reports **keinen** Stub bekommen, prüft
-nichts. Ein versehentlich erzeugter Review-Stub liegt einfach da; nur die fest
-verdrahtete Zahl der Probe fällt darauf.
+**Und eine dritte Lücke:** Dass ein Review-Report **nur bei bleibendem Verweis**
+einen Stub bekommt, prüft nichts. Ein Stub ohne Verweis liegt einfach da, und ein
+fehlender Stub fällt erst auf, wenn der Verweis bricht.
 
 **Was auch damit nicht prüfbar bleibt:** Ein geschlossener Slice **ohne**
 Zugehörigkeit, den beim Archivieren niemand eingesammelt hat, liegt weiter
@@ -312,7 +317,7 @@ als s19 gelaufen (d-check `v0.71.1`, 8 Verdikte, Gesamtlauf 44/44 · 0 KAPUTT):
 
 | Probe | Szenario | Ergebnis |
 |---|---|---|
-| Archivierungs-Lauf mit Zählung | s19a | 6 Volltexte im Zip, 4 Stubs — Reviews bekommen keinen |
+| Archivierungs-Lauf mit Zählung | s19a | 6 Volltexte im Zip, 4 Stubs — Reviews ohne bleibenden Verweis bekommen keinen (Stand 2026-08-31; mit Verweis: s35) |
 | Deckungs-Sensor gegen einen nicht gekürzten Slice | s19f | `section-pattern-missing`, mit `structure` allein |
 | Rückgriff im `--depth 1`-Klon | s19h | Archiv liefert, `git show` scheitert |
 | Trefferzahl vorher/nachher | s19b | 17 → 5 an der Fixture |

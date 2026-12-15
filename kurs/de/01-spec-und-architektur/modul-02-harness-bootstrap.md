@@ -506,7 +506,8 @@ Selbstführungs-Praxis, kein einmaliges Audit —, mit sieben Eigenschaften:
   einzelne Vorlagen-Datei: Wo eine Klasse mehrere vendored Vorlagen über ihren
   Lebenszyklus trägt — Slice `slice.template.md` **und**
   `archive-stub-slice.template.md`, Welle `wave.template.md`,
-  `wave-results.template.md` **und** `archive-stub-wave.template.md`
+  `wave-results.template.md` **und** `archive-stub-wave.template.md`, Review-Report
+  `review-report.template.md` **und** `archive-stub-report.template.md`
   ([Modul 6 §Die Wellen-Closure-Prozedur, Schritt 4](../02-planung/modul-06-roadmap.md#die-wellen-closure-prozedur)) —,
   gilt die Append-only-Logik für **jede** von ihnen: Auch ein Archiv-Stub ist
   eine eingefrorene historische Form und wird bei einem neuen Baseline-Stand

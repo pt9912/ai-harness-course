@@ -11,6 +11,44 @@ Baseline-`Stand:`-Eintrag gegen dieses Register.
 > „Didaktik-Review Welle N") — Commit-Labels können daher von der
 > kanonischen Nummer abweichen; maßgeblich ist dieses Register.
 
+## Welle 172 — 2026-12-15 · Report-Stub bei bleibendem Verweis
+
+Anlass: [Issue #1](https://github.com/pt9912/ai-harness-course/issues/1) — Links auf
+archivierte Review-Reports erhalten. Modul 6 Schritt 4 und Modul 10 sagten: Reports
+bekommen keinen Stub; Verweise darauf würden vor dem Archivieren eingelöst. Ein
+Konsument (`ai-harness-init`) hat das gemessen: Die Archivvorschau meldete 58
+Fundstellen — 35 aus Reports, die die Welle nicht einsammelt, 11 aus offenen
+Slices, zehn aus eingefrorenen oder rang-höheren Artefakten, in denen *Einlösen*
+ein Schreiben in ein eingefrorenes Artefakt wäre. Gegen die Hypothese „Fehler im
+Konsumenten" geprüft: Die Zitier-Form deckt Report-Dateien nicht ab; was Modul 10
+ablehnt, ist der Beleg-Link eines *Rang-Dokuments*, und das trifft höchstens zehn
+der 58. Eigene Messung des Konsumenten, nicht nachgerechnet.
+
+- **Modul 6 und Spiegel** — Schritt 4: Ein Review-Report bekommt einen Stub nur,
+  wenn nach dem Lauf noch ein Verweis auf seine Datei bleibt — aus einer Datei, die
+  selbst nicht archiviert wird. Am alten Pfad stehen Überschrift, Archiv-Zeiger,
+  Zustand; sonst genügt das Archiv. Die Reichweite ist die Erreichbarkeit der Datei:
+  Ein gekürzter Stub trägt nur die Abschnittsanker, die er selbst führt.
+- **Modul 10 und Spiegel** — „ohne Stub" weicht dem engen Fall; der Stub ist der
+  Rest für Verweise, die der Archivierung vorausgingen, kein Freibrief für neue.
+- **Modul 2 und Spiegel** — die Append-only-Aufzählung der Vorlagen-Klassen nennt
+  die Klasse Review-Report (`review-report.template.md` und
+  `archive-stub-report.template.md`). In Modul 6 Schritt 4 fehlte ein Punkt
+  („überlebt haben. Der Stub …"), nachgetragen.
+- **Vorlage** — `lab/templates/docs/reviews/archive-stub-report.template.md`;
+  `README.md` der Vorlagen: 27 Dokument-Skelette, 31 Dateien. Der Kommentar in
+  `archive-stub-slice.template.md` verweist darauf.
+- **Team-Sim** — die Operation `archiviere` prüft den bleibenden Verweis und legt den
+  Stub an; neues Szenario **s35a–d** (Stub bei Verweis, kein Stub ohne, `links` still,
+  Gegenprobe `target-missing`); s19a bleibt grün und prüft zusätzlich, dass ohne
+  bleibenden Verweis in `docs/reviews/` nichts liegen bleibt. Vier Mutationen der Operation
+  (immer Stub, nie Stub, Report-zu-Report ausgenommen, Stub mit Abschnitt) färben je
+  mindestens ein Verdikt rot.
+- **Nicht angefasst** — der Konsument: `ai-harness-init` kann MR-072 und seine eigene
+  Vorlage erst entfernen, wenn er den veröffentlichten Kursstand übernimmt. Die
+  Antwort auf den Issue steht aus.
+- `docs/zeitdokument-archiv.md` (Entwurfsstand) nachgezogen.
+
 ## Welle 171 — 2026-12-15 · Vorlagen für Freigabe-Checkliste und Incident-Runbook
 
 Anlass: Modul 16 lehrt Freigabe-Checkliste und Runbook, `lab/templates/` hatte für

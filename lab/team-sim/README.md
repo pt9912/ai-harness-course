@@ -93,6 +93,7 @@ entstehen auf alices Klon.
 | 2026-11-23 | `v0.92.0` | 118 PASS, 0 FAIL, 0 KAPUTT | nachgefahren, Pin-Bump v0.91.0 → v0.92.0; alle Verdikte unverändert |
 | 2026-11-23 | `v0.92.0` | 122 PASS, 0 FAIL, 0 KAPUTT | erweitert um s34 (Welle 167) |
 | 2026-11-23 | `v0.92.0` | 126 PASS, 0 FAIL, 0 KAPUTT | erweitert um s34e–h, Lage des Arbeitsbaums (Welle 167) |
+| 2026-12-15 | `v0.92.0` | 130 PASS, 0 FAIL, 0 KAPUTT | erweitert um s35a–d, Report-Stub bei bleibendem Verweis (Welle 172); s19 unverändert grün |
 
 Kennungen sind stabil — Kursmodule zitieren sie —, die Reihenfolge ist die des
 Runners, nach Aussage gruppiert: Singleton gegen Bijektion (s04a b e f i), der
@@ -136,7 +137,7 @@ Handbuch-Fall (s04g h), die Marker-Hälfte (s04c d).
 | s17 | dasselbe Phänomen unter zwei Slugs | **still** | ✓ die bewusst menschliche Grenze, gemessen statt behauptet |
 | s18a | Alias-Gruppe: Beleg unterm Alias, Slice-Kennung doppelt, eine Invalidierung | **still** | ✓ alle Eingaben der Ableitung liegen vor, niemand liest sie |
 | s18b | Alias-Zyklus A → B → A | **still** | ✓ die Kette hat keinen Leser |
-| s19a | Archivierungs-Lauf über eine geschlossene Welle | 6 Volltexte im Zip, 4 Stubs | ✓ Reviews bekommen keinen Stub — sie haben keine eigene Identität |
+| s19a | Archivierungs-Lauf über eine geschlossene Welle | 6 Volltexte im Zip, 4 Stubs | ✓ Reviews ohne bleibenden Verweis bekommen keinen Stub (mit Verweis: s35); die Probe prüft zusätzlich, dass in `docs/reviews/` nichts liegen bleibt |
 | s19b | Trefferzeilen vorher/nachher **und** die vier Stubs stehen | fallen, Stubs da | ✓ 17 → 5; die zweite Hälfte kam aus einer Mutationsprobe |
 | s19c | Slice **ohne** Wellen-Zugehörigkeit | `Welle:` bleibt `ohne Welle`, `Archiviert mit:` nennt die einsammelnde | ✓ zwei Tatsachen, zwei Felder |
 | s19d | beide Verweis-Formen nach dem Umzug | 0 Befunde | ✓ — **erst nach einer Reparatur, siehe unten** |
@@ -226,6 +227,10 @@ Handbuch-Fall (s04g h), die Marker-Hälfte (s04c d).
 | s34f | derselbe Aufbau, git ignoriert den Pfad (`git check-ignore`) | **weiter doppelt**, `id-unlinked` in der Kopie | ✓ d-check liest kein `.gitignore` |
 | s34g | Arbeitsbaum neben dem Repo, ohne Eintrag | **still**, Basis-Dateizahl | ✓ neben dem Repo sieht der Sensor nur das Repo — per Bauform: der Lauf hängt nur das Repo-Verzeichnis ein |
 | s34h | Arbeitsbaum im Repo, `scan.ignore` nennt den Pfad | **still**, Basis-Dateizahl | ✓ der Ausschluss gehört in die Gate-Konfiguration; Gegenprobe mit falschem Pfad: FAIL |
+| s35a | Archivierungs-Lauf: drei Reports, zwei mit bleibendem Verweis (aus einer Datei, aus einem Report der offenen Welle), einer ohne | Stub am alten Pfad für die zwei, **kein Stub** für den dritten | ✓ die Stille ist eine Aussage: ohne Verweis genügt das Archiv |
+| s35b | der Report-Stub | Archiv-Zeiger, keine H2; der Volltext liegt im Zip | ✓ gekürzt, nicht markiert |
+| s35c | `links` nach dem Lauf | **still**, beide Verweise lösen auf | ✓ die Zusage des Stubs |
+| s35d | Gegenprobe: Stub entfernt | **`target-missing`** auf dem Verweis | ✓ ohne den Stub bricht genau der Verweis |
 
 **Befund aus s03 — die Stille braucht Abstand.** Mit einem *einzeiligen*
 Register kollidierten Zeilen-Änderung und Anhang **laut** (benachbarte
