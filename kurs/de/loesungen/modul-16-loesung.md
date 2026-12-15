@@ -151,7 +151,7 @@ Begründung der Konstruktion: Jedes Item trägt einen Beleg-Slot
 Schutz gegen Bürokratie); die Incident-Klausel ist eine
 *automatische* Entfall-Regel (Brandschutzklappe), kein
 Eskalations-Meeting. Der verlangte Abschluss-Vergleich: gegen das
-Worked Example und die Lab-Vorlage `runbooks/release-checklist.md`
+Worked Example und das Lab-Beispiel `runbooks/release-checklist.md`
 prüfen, (a) welche Items dir fehlten — typisch: Anti-Items und der
 zweifache `make gates`-Beleg (Klon + CI) — und (b) welche du hast,
 die dort nicht stehen (hier z. B. die dokumentierte Drift-Rate):

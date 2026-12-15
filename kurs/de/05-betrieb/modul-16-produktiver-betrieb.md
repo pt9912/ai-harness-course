@@ -37,6 +37,8 @@ Nach diesem Modul kannst du:
 ## Lab-Bezug
 
 * [`../../../lab/example/runbooks/`](../../../lab/example/runbooks/)
+* Vorlagen: [`release-checklist.template.md`](../../../lab/templates/runbooks/release-checklist.template.md)
+  und [`incident-runbook.template.md`](../../../lab/templates/runbooks/incident-runbook.template.md)
 * [`../../../lab/example/Makefile`](../../../lab/example/Makefile), Target `make release`
 
 ## Themen
@@ -168,7 +170,7 @@ Sechs Schritte, eine Freigabe mit Belegen pro Item. Vergleich:
 ## Übungen
 
 * Produktionsfreigabe eines Projekts (Checkliste aus dem Begleit-Repo) — **erweitere** die Repo-Checkliste um zwei eigene Items mit Beleg-Anforderung für ein Projekt deiner Wahl.
-* **(Erschaffen — voll aktiviert LZ 1)** *Freigabe-Checkliste aus dem leeren Skelett neu entwerfen.* Lege eine `release-checklist.md` für ein eigenes Projekt (oder eines der Fallstudien-Repos) **von Grund auf** an — nicht durch Ergänzung der Lab-Vorlage. Pflicht: fünf Phasen-Abschnitte (Vorbereitung · Umgebungs-Zusage · Replay-Beleg · Runtime-Validation · Anti-Items), je Phase mindestens zwei Items mit *Beleg* (Datei, Make-Target, Trace-ID), sowie eine *Incident-Klausel*, die regelt, wann die Freigabe automatisch entfällt. Vergleich am Ende mit dem Worked Example oben und der Lab-Vorlage `runbooks/release-checklist.md` — welche Items hast du *nicht* gehabt? Welche hast du, die das Worked Example *nicht* nennt?
+* **(Erschaffen — voll aktiviert LZ 1)** *Freigabe-Checkliste aus dem leeren Skelett neu entwerfen.* Lege eine `release-checklist.md` für ein eigenes Projekt (oder eines der Fallstudien-Repos) **von Grund auf** an — nicht durch Ergänzung des Lab-Beispiels oder der Vorlage. Pflicht: fünf Phasen-Abschnitte (Vorbereitung · Umgebungs-Zusage · Replay-Beleg · Runtime-Validation · Anti-Items), je Phase mindestens zwei Items mit *Beleg* (Datei, Make-Target, Trace-ID), sowie eine *Incident-Klausel*, die regelt, wann die Freigabe automatisch entfällt. Vergleich am Ende mit dem Worked Example oben und dem Lab-Beispiel `runbooks/release-checklist.md` — welche Items hast du *nicht* gehabt? Welche hast du, die das Worked Example *nicht* nennt?
 * Spiele ein Incident-Szenario durch: Agent löscht versehentlich produktive Daten — was tust du in den ersten 15 Minuten?
 * **(Analysieren — aktiviert LZ 2)** *Injection-Symptome in einer Telemetrie erkennen.* Der Slice-Auftrag lautete: *"Fasse `docs/spec.md` und die hochgeladenen Nutzer-Notizen zusammen"* — kein Akzeptanzkriterium verlangt mehr. Gegeben der folgende Ausschnitt aus dem Agentenlauf-Trace (Format wie Modul 15):
 

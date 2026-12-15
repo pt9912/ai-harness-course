@@ -11,6 +11,26 @@ Baseline-`Stand:`-Eintrag gegen dieses Register.
 > „Didaktik-Review Welle N") — Commit-Labels können daher von der
 > kanonischen Nummer abweichen; maßgeblich ist dieses Register.
 
+## Welle 171 — 2026-12-15 · Vorlagen für Freigabe-Checkliste und Incident-Runbook
+
+Anlass: Modul 16 lehrt Freigabe-Checkliste und Runbook, `lab/templates/` hatte für
+beide kein Skelett; der Spiegel nannte keine Ziel-Form, und „Lab-Vorlage" meinte im
+Kurs das Beispiel.
+
+- **Vorlagen** — `lab/templates/runbooks/release-checklist.template.md`
+  (Beleg-Slot je Item, mindestens ein Pflicht-Item pro Phase, Anti-Items,
+  Incident-Klausel und Incident-Bereitschaft) und `incident-runbook.template.md`
+  (wer wählt in den ersten 15 Minuten, Entscheidung als bedingte Regeln, die drei
+  Anti-Rollback-Szenarien, Mindesttelemetrie samt ergänzenden Indikatoren). Beide tragen nur, was Modul 16 lehrt. `README.md` der Vorlagen:
+  26 Dokument-Skelette, 30 Dateien.
+- **Modul 16** — Lab-Bezug nennt die Vorlagen; „Lab-Vorlage" heißt in Übung und
+  Lösung jetzt *Lab-Beispiel*, die Erschaffen-Übung verlangt weiter den leeren Start.
+- **Regelwerk** — Modul 16 trägt je eine *Ziel-Form*-Zeile mit Verweis auf die
+  Vorlage; `Stand:` auf Welle 171.
+- **Nicht angefasst** — der Freigabe-Eintrag `done/wave-<Kennung>-closure.md` (hat
+  weiter keine Vorlage, Roadmap-Faden *Freigabe-Eintrag aus Modul 16*); `lab/example/runbooks/`.
+- Kein beobachtbares Verhalten behauptet — kein Team-Sim-Szenario.
+
 ## Welle 170 — 2026-12-15 · DoD des Slice in zwei Listen
 
 Anlass: Die DoD der Slice-Vorlage führte Liefer-Punkte und die pro Slice
