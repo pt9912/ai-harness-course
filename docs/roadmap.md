@@ -96,6 +96,7 @@ CHANGELOG sind ihr Register.
 
 | Meilenstein | Welle(n) | Trigger | Status |
 |---|---|---|---|
+| `v7.2.0` | 172 | erfüllt | erreicht 2026-12-15 (Lauf 49540534061) |
 | `v7.1.0` | 169–171 | erfüllt | erreicht 2026-12-15 (Lauf 49484976905) |
 | `v7.0.0` | 163–168 | erfüllt | erreicht 2026-11-24 (Lauf 45341337126) |
 | `v6.18.1` | 162 | erfüllt | erreicht 2026-10-15 (Lauf 38753683074) |
