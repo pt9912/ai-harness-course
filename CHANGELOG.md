@@ -11,6 +11,25 @@ Baseline-`Stand:`-Eintrag gegen dieses Register.
 > „Didaktik-Review Welle N") — Commit-Labels können daher von der
 > kanonischen Nummer abweichen; maßgeblich ist dieses Register.
 
+## Welle 170 — 2026-12-15 · DoD des Slice in zwei Listen
+
+Anlass: Die DoD der Slice-Vorlage führte Liefer-Punkte und die pro Slice
+konstanten Abnahme- und Closure-Zeilen in *einer* Liste; die Größen-Regel
+(≤ 3 Liefer-Punkte, Modul 5) zählt nur die ersten, und nichts in der Vorlage
+zeigte, welche das sind.
+
+- **Modul 5** und Spiegel — *§2 trennt zwei Listen*: *Liefer-Punkte* (zählen) und
+  *Abnahme und Closure* (zählen nicht); bei Gegenstandsübernahme bleiben die
+  Liefer-Punkte leer, die Pflichten dort regelt der bestehende Abschnitt, dessen
+  „darunter" auf die neue Überschrift zeigt.
+- **Vorlage** — `slice.template.md` §2 mit den Überschriften *Liefer-Punkte* (LH-FA,
+  LH-QA, LH-RB) und *Abnahme und Closure* (alle übrigen Zeilen, Wortlaut
+  unverändert); der Regel-Absatz sagt „alles unter *Abnahme und Closure* zählt
+  nicht mit", ohne Zahl. Das Doku-Update steht bewusst unter *Abnahme*: Es
+  sichert einen Liefer-Punkt ab und ist kein eigener.
+- **Nicht angefasst** — `lab/example/` (die Slices sind illustrativ).
+- Kein beobachtbares Verhalten behauptet — kein Team-Sim-Szenario.
+
 ## Welle 169 — 2026-12-15 · Umgebung ist gepinnt (statt „Docker-only")
 
 Anlass: Review der Vorlage `AGENTS.template.md` §3.1. Modul 14 lehrt seit Welle 166,
