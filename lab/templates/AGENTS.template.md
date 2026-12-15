@@ -94,9 +94,19 @@ grundlagen-klassifikation.md §Entropy Management). Form ist Wahl, lohnt
 erst beim tatsächlichen Wachstum, nicht vorab.
 -->
 
-### 3.1 Docker-only
+### 3.1 Umgebung ist gepinnt
 
-<!-- Wenn das Repo Docker-only ist (typisch für Multi-Toolchain-Repos): -->
+<!--
+Die Umgebungs-Zusage hat zwei Träger (Baseline-Regelwerk
+`modul-14-docker-harness.md`); die Wahl trifft das Repo, gern als ADR.
+Behalte die Variante, die gilt, und streiche die andere — bei einer Mischform
+bleiben beide.
+-->
+
+Die Umgebung, in der ein Lauf stattfindet, ist festgelegt (gepinnt) und
+adressierbar (ein Beleg sagt, welche es war).
+
+**Variante A — Docker-Weg** (die Umgebung wird aus gepinnten Eingaben gebaut):
 
 Kein lokales <venv/SDK/Toolchain-Install>. Alles läuft über `make`
 (das Docker nutzt). Der Host braucht mindestens Docker und `make`; führt das
@@ -106,7 +116,18 @@ Repo einen Tool-/Versions-Check, nennt dessen Inventar den Rest (Pfad in
 **Falsch:** <z.B. `pip install ...`>
 **Richtig:** <z.B. `make test`>
 
-**Begründung:** Toolchain-Reproduzierbarkeit — Docker ist hier der Träger der Umgebungs-Zusage (Baseline-Regelwerk `modul-14-docker-harness.md`).
+**Variante B — Prüf-Weg** (die vorhandene Umgebung wird gegen Pins geprüft):
+
+Die Pins stehen in <Soll-Quelle>; `make environment-check` vergleicht sie mit
+dem Ist, bevor Gates laufen (Grenze, Ausgänge und Ausführungsort; Pfad des
+Inventars in `harness/sensors/environment-check.md`).
+
+**Falsch:** <z.B. ein Werkzeug aktualisieren, ohne den Pin zu ändern>
+**Richtig:** <z.B. den Pin ändern, dann `make environment-check`>
+
+**Begründung:** Umgebungs-Zusage — ohne festgelegte und belegbare Umgebung
+sind lokale Gate-Läufe kein Vertrag. Träger ist je nach Variante das Image (A)
+oder der Pin mit seinem Check (B).
 
 ### 3.2 Suppression-Verbot
 

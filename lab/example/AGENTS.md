@@ -33,9 +33,9 @@ Stand steht in [`harness/conventions.md`](harness/conventions.md) §Baseline.
 
 ## 2. Harte Regeln
 
-### 2.1 Docker-only
+### 2.1 Umgebung ist gepinnt
 
-Kein lokales SDK-Install. Alles über `make` (Docker im Hintergrund).
+Docker-Weg: Kein lokales SDK-Install. Alles über `make` (Docker im Hintergrund).
 
 **Falsch:** `go run ./cmd/docsearch`
 **Richtig:** `make run`

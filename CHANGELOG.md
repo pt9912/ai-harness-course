@@ -11,6 +11,30 @@ Baseline-`Stand:`-Eintrag gegen dieses Register.
 > „Didaktik-Review Welle N") — Commit-Labels können daher von der
 > kanonischen Nummer abweichen; maßgeblich ist dieses Register.
 
+## Welle 169 — 2026-12-15 · Umgebung ist gepinnt (statt „Docker-only")
+
+Anlass: Review der Vorlage `AGENTS.template.md` §3.1. Modul 14 lehrt seit Welle 166,
+dass die Umgebungs-Zusage nicht an Docker hängt (zwei Träger: Image oder Tool-Pin
+mit Tool-/Versions-Check); die Hard Rule der Vorlage hieß weiter „Docker-only" und
+schrieb den Träger fest, wo die Wirkung gemeint war.
+
+- **Vorlage** — `AGENTS.template.md` §3.1 heißt *Umgebung ist gepinnt*: ein
+  gemeinsamer Satz (festgelegt und adressierbar), dazu zwei Varianten mit eigenem
+  Falsch/Richtig — **A** Docker-Weg, **B** Prüf-Weg (Tool-Pin,
+  `make environment-check`); ein Kommentar weist sie als Alternativen aus, das Repo
+  behält, was gilt, bei einer Mischform beide.
+  Die Vorlage setzt keinen Default (Modul 14: „Die Wahl trifft das Repo").
+- **Modul 9** und Spiegel — das Muster *Docker-only* (grid-gym) bleibt als
+  Beleg einer realen Regel stehen; die Begründung nennt, dass die Regel dahinter die
+  Zusage ist und ohne Container ein Tool-Pin mit Check sie trägt.
+- **Modul 14** — Weiterlesen nennt die Hard Rule und die Durchsetzungs-Regel nach
+  ihrer Wirkung.
+- **Beispiel** — `lab/example/AGENTS.md` §2.1 heißt *Umgebung ist gepinnt* und führt
+  den Docker-Weg (Variante A) weiter; der Nachzug aus Welle 166 ist damit geschlossen.
+- **Nicht angefasst** — das Zitat „make/Docker-only" in Modul 13 (MR-004) und
+  `grundlagen-durchsetzungsschicht.md`, das eine historische Baseline-Regel anführt.
+- Kein beobachtbares Verhalten behauptet — kein Team-Sim-Szenario.
+
 ## Welle 168 — 2026-11-23 · Bedrohung, Grenze, Ausgang
 
 Anlass: [`docs/bedrohungsmodellierung-konzept.md`](docs/bedrohungsmodellierung-konzept.md).

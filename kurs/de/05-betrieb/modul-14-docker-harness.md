@@ -641,9 +641,9 @@ Modul-spezifische Trigger:
 
 ## Weiterlesen
 
-* Docker-only als Hard Rule mit Falsch/Richtig-Beispiel: [Modul 9](../03-agenten/modul-09-implementierung.md)
+* Die Hard Rule zur Umgebungs-Zusage, im Docker-Weg mit Falsch/Richtig-Beispiel: [Modul 9](../03-agenten/modul-09-implementierung.md)
 * Der Tool-/Versions-Check neben dem Tool-Call-Gate `MR-004`: [Modul 13](../04-qualitaet/modul-13-quality-gates.md)
-* Wie die make/Docker-only-Regel *technisch* erzwungen wird (Tool-Call-Gate,
+* Wie die Regel *Toolchain nur über `make`* *technisch* erzwungen wird (Tool-Call-Gate,
   Befehls-Guard):
   [`../grundlagen/durchsetzungsschicht.md`](../grundlagen/durchsetzungsschicht.md).
 * Nächstes Modul: [Modul 15 — Observability](modul-15-observability.md)
